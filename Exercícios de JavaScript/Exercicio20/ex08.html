@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ex 08</title>
+</head>
+<body>
+
+    <h3>Ex 08</h3>
+    <input type="number" id="numeroInput" placeholder="Digite um número">
+    <button onclick="verificar()">Verificar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function verificar() {
+            // Obtém o valor do input
+            let entrada = document.getElementById("numeroInput").value;
+            let numero = parseFloat(entrada);
+            let elementoResultado = document.getElementById("resultado");
+
+            // Validação básica
+            if (entrada === "") {
+                elementoResultado.innerText = "Por favor, digite um número.";
+                return;
+            }
+
+            // Operador ternário
+            let resultado = (numero > 0) ? "Positivo" : 
+                            (numero < 0) ? "Negativo" : "Zero";
+
+            // Mostra na tela
+            elementoResultado.innerText = resultado;
+        }
+    </script>
+</body>
+</html>

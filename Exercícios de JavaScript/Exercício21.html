@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Fila</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { display: flex; gap: 20px; }
+        .box { border: 1px solid #ccc; padding: 15px; width: 45%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h2>Gerenciador de Fila de Atendimento</h2>
+    <input type="text" id="nomePessoa" placeholder="Nome da pessoa">
+    <button onclick="entrarNaFila()">Entrar na Fila</button>
+    <button onclick="atenderPessoa()">Atender</button>
+
+    <div class="container">
+        <div class="box">
+            <h3>Fila Atual</h3>
+            <div id="filaAtual">Fila vazia</div>
+        </div>
+        <div class="box">
+            <h3>Histórico de Atendimentos</h3>
+            <div id="historico">Nenhum atendimento realizado</div>
+        </div>
+    </div>
+
+    <script>
+        // VETOR 1: Armazena nome e hora de entrada
+        let fila = [];
+        // VETOR 2: Armazena nome, entrada, saída e tempo de espera
+        let historicoAtendidos = [];
+
+        // Formatador de data e hora
+        const formatador = new Intl.DateTimeFormat('pt-BR', {
+            hour: 'numeric', minute: 'numeric', second: 'numeric'
+        });
+
+        function entrarNaFila() {
+            const nomeInput = document.getElementById('nomePessoa');
+            const nome = nomeInput.value;
+
+            if (nome.trim() === "") {
+                alert("Digite um nome!");
+                return;
+            }
+
+            // Captura o momento da entrada
+            const agora = Date.now();
+            
+            // Adiciona ao final da fila (.push)
+            fila.push({
+                nome: nome,
+                horaEntrada: agora
+            });
+
+            nomeInput.value = "";
+            exibirDados();
+        }
+
+        function atenderPessoa() {
+            if (fila.length === 0) {
+                alert("Fila vazia!");
+                return;
+            }
+
+            // Remove do início da fila (.shift)
+            const atendido = fila.shift();
+            const horaSaida = Date.now();
+            
+            // Calcula tempo de espera (ms -> segundos)
+            const tempoEsperaMs = horaSaida - atendido.horaEntrada;
+            const tempoEsperaSeg = Math.floor(tempoEsperaMs / 1000);
+
+            // Adiciona ao histórico
+            historicoAtendidos.push({
+                nome: atendido.nome,
+                entrada: atendido.horaEntrada,
+                saida: horaSaida,
+                demora: tempoEsperaSeg
+            });
+
+            exibirDados();
+        }
+
+        function exibirDados() {
+            // Exibir Fila Atual
+            const filaDiv = document.getElementById('filaAtual');
+            if (fila.length === 0) {
+                filaDiv.innerHTML = "Fila vazia";
+            } else {
+                let htmlFila = "<table><tr><th>Pos</th><th>Nome</th><th>Entrada</th></tr>";
+                fila.forEach((pessoa, index) => {
+                    htmlFila += `<tr>
+                        <td>${index + 1}</td>
+                        <td>${pessoa.nome}</td>
+                        <td>${formatador.format(pessoa.horaEntrada)}</td>
+                    </tr>`;
+                });
+                htmlFila += "</table>";
+                filaDiv.innerHTML = htmlFila;
+            }
+
+            // Exibir Histórico
+            const histDiv = document.getElementById('historico');
+            if (historicoAtendidos.length === 0) {
+                histDiv.innerHTML = "Nenhum atendimento realizado";
+            } else {
+                let htmlHist = "<table><tr><th>Nome</th><th>Entrada</th><th>Saída</th><th>Tempo (s)</th></tr>";
+                // Mostra os últimos 5 atendimentos
+                historicoAtendidos.slice(-5).reverse().forEach(pessoa => {
+                    htmlHist += `<tr>
+                        <td>${pessoa.nome}</td>
+                        <td>${formatador.format(pessoa.entrada)}</td>
+                        <td>${formatador.format(pessoa.saida)}</td>
+                        <td>${pessoa.demora}s</td>
+                    </tr>`;
+                });
+                htmlHist += "</table>";
+                histDiv.innerHTML = htmlHist;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>ex 05</title>
+</head>
+<body>
+
+<h2>ex 05</h2>
+
+<form id="formIdade">
+    <input type="number" id="idade" placeholder="Digite sua idade" required>
+    <button type="submit">Enviar</button>
+</form>
+
+<p id="resultado"></p>
+
+<script>
+    const form = document.getElementById("formIdade");
+    const resultado = document.getElementById("resultado");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+    const idade = parseInt(document.getElementById("idade").value);
+
+    if (idade < 12) {
+        resultado.textContent = "Criança";
+    } else if (idade >= 12 && idade <= 17) {
+        resultado.textContent = "Adolescente";
+    } else if (idade >= 18) {
+        resultado.textContent = "Adulto";
+    } else {
+        resultado.textContent = "Idade inválida";
+    }
+    });
+  </script>
+
+</body>
+</html>

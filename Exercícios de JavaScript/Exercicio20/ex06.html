@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ex 06</title>
+</head>
+<body>
+
+    <h3>ex 06</h3>
+    <input type="number" id="numeroInput" placeholder="Digite um número">
+    <button onclick="verificarParImpar()">Verificar</button>
+    <p id="resultado"></p>
+
+    <script>
+        function verificarParImpar() {
+            // Obtém o valor do input
+            let numero = document.getElementById("numeroInput").value;
+            let resultadoElemento = document.getElementById("resultado");
+
+            // Validação básica
+            if (numero === "") {
+                resultadoElemento.innerHTML = "Por favor, digite um número.";
+                return;
+            }
+
+            // Converte para número e verifica
+            let num = Number(numero);
+            
+            if (num % 2 === 0) {
+                resultadoElemento.innerHTML = "O número " + num + " é <strong>PAR</strong>.";
+            } else {
+                resultadoElemento.innerHTML = "O número " + num + " é <strong>ÍMPAR</strong>.";
+            }
+        }
+    </script>
+</body>
+</html>

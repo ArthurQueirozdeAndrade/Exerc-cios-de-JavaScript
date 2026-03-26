@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>ex 09</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #resultado { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>ex 09</h2>
+    <input type="number" id="numInput" placeholder="Digite um número">
+    <button onclick="gerarTabuada()">Gerar Tabuada</button>
+    
+    <div id="resultado"></div>
+
+    <script>
+        function gerarTabuada() {
+            // 1. Capturar o número do formulário
+            let num = document.getElementById('numInput').value;
+            let resultadoDiv = document.getElementById('resultado');
+            
+            // Limpa o resultado anterior
+            resultadoDiv.innerHTML = ''; 
+
+            if (num === '') {
+                alert("Por favor, digite um número.");
+                return;
+            }
+
+            // 2. Usar o laço for para calcular
+            let tabuadaHTML = `<h3>Tabuada do ${num}</h3>`;
+            for (let i = 1; i <= 10; i++) {
+                tabuadaHTML += `${num} x ${i} = ${num * i}<br>`;
+            }
+            
+            // 3. Exibir o resultado na página
+            resultadoDiv.innerHTML = tabuadaHTML;
+        }
+    </script>
+</body>
+</html>
